@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 网页标题 -->
+    <title>李浩洋大猪猪 - 赛博喝酒小游戏</title>
+    <style>
+        /* 全局样式重置 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Orbitron', 'Microsoft YaHei', sans-serif;
+        }
+
+        /* 赛博朋克背景和基础样式 */
+        body {
+            background: #000;
+            background-image: 
+                radial-gradient(circle at 50% 50%, #1a0734 0%, #000 70%),
+                linear-gradient(45deg, rgba(6, 1, 46, 0.8) 0%, rgba(18, 1, 82, 0.9) 100%);
+            color: #00ffea;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* 网格背景效果 */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to right, #ff00ff33 1px, transparent 1px),
+                        linear-gradient(to bottom, #00ffff33 1px, transparent 1px);
+            background-size: 40px 40px;
+            z-index: -1;
+            opacity: 0.3;
+        }
+
+        /* 标题样式 - 李浩洋大猪猪 */
+        .title {
+            font-size: 3.5rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5rem;
+            color: #ff00ff;
+            text-shadow: 
+                0 0 5px #ff00ff,
+                0 0 10px #ff00ff,
+                0 0 20px #ff00ff,
+                0 0 40px #00ffff,
+                0 0 80px #00ffff;
+            position: relative;
+            animation: titleGlow 3s ease-in-out infinite alternate;
+        }
+
+        /* 标题动画 */
+        @keyframes titleGlow {
+            0% { text-shadow: 0 0 5px #ff00ff, 0 0 10px #ff00ff, 0 0 20px #ff00ff; }
+            100% { text-shadow: 0 0 10px #ff00ff, 0 0 20px #ff00ff, 0 0 40px #00ffff, 0 0 80px #00ffff; }
+        }
+
+        /* 游戏容器 */
+        .game-container {
+            background: rgba(0, 0, 0, 0.8);
+            border: 2px solid #00ffea;
+            border-radius: 15px;
+            padding: 2rem;
+            width: 90%;
+            max-width: 600px;
+            box-shadow: 
+                0 0 10px #00ffea,
+                0 0 20px rgba(0, 255, 234, 0.5),
+                inset 0 0 10px #00ffea;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* 容器装饰线条 */
+        .game-container::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #ff00ff, #00ffff, #ff00ff);
+            z-index: -1;
+            animation: borderRotate 3s linear infinite;
+            border-radius: 17px;
+        }
+
+        @keyframes borderRotate {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 100% 50%; }
+        }
+
+        /* 游戏说明 */
+        .game-info {
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.6);
+            border-left: 3px solid #ff00ff;
+            color: #ffffff;
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+
+        /* 结果显示区域 */
+        .result-box {
+            height: 150px;
+            background: #000;
+            border: 1px solid #ff00ff;
+            border-radius: 10px;
+            margin: 1.5rem 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            font-size: 1.2rem;
+            color: #00ffea;
+            text-align: center;
+            box-shadow: inset 0 0 10px rgba(0, 255, 234, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* 结果区域闪烁效果 */
+        .result-box.glow {
+            animation: resultGlow 0.5s ease-in-out infinite alternate;
+        }
+
+        @keyframes resultGlow {
+            0% { box-shadow: inset 0 0 10px rgba(0, 255, 234, 0.5); }
+            100% { box-shadow: inset 0 0 20px rgba(255, 0, 255, 0.8), 0 0 15px rgba(255, 0, 255, 0.5); }
+        }
+
+        /* 按钮样式 */
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(45deg, #1a0734, #2d0b58);
+            border: 2px solid #00ffea;
+            border-radius: 8px;
+            color: #00ffea;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .btn:hover {
+            background: linear-gradient(45deg, #2d0b58, #3f107a);
+            box-shadow: 0 0 15px #00ffea;
+            transform: translateY(-2px);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        /* 玩家输入区域 */
+        .player-input {
+            margin-bottom: 1.5rem;
+        }
+
+        .player-input input {
+            width: 100%;
+            padding: 0.8rem;
+            background: rgba(0, 0, 0, 0.6);
+            border: 1px solid #ff00ff;
+            border-radius: 5px;
+            color: #ffffff;
+            font-size: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .player-input label {
+            color: #ff00ff;
+            font-size: 1rem;
+        }
+
+        /* 响应式适配 */
+        @media (max-width: 768px) {
+            .title {
+                font-size: 2.5rem;
+                letter-spacing: 0.3rem;
+            }
+            
+            .game-container {
+                padding: 1.5rem;
+            }
+        }
+
+        /* 底部版权信息 */
+        .footer {
+            margin-top: 2rem;
+            color: #00ffea80;
+            font-size: 0.8rem;
+            text-align: center;
+        }
+    </style>
+    <!-- 引入赛博风格字体 -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- 标题：李浩洋大猪猪 -->
+    <h1 class="title">李浩洋大猪猪</h1>
+
+    <!-- 游戏主容器 -->
+    <div class="game-container">
+        <!-- 玩家输入 -->
+        <div class="player-input">
+            <label for="playerName">输入玩家姓名：</label>
+            <input type="text" id="playerName" placeholder="请输入你的名字，开始游戏！">
+        </div>
+
+        <!-- 游戏说明 -->
+        <div class="game-info">
+            🎮 赛博喝酒小游戏规则：<br>
+            1. 输入玩家姓名后点击"开始挑战"按钮<br>
+            2. 系统会随机生成喝酒惩罚指令<br>
+            3. 按照指令完成相应的喝酒任务<br>
+            4. 量力而行，开心就好！
+        </div>
+
+        <!-- 结果显示 -->
+        <div class="result-box" id="resultBox">
+            点击下方按钮开始游戏 🎲
+        </div>
+
+        <!-- 游戏按钮 -->
+        <button class="btn" id="startBtn">开始挑战</button>
+    </div>
+
+    <!-- 底部信息 -->
+    <div class="footer">
+        赛博喝酒小游戏 © 2026 | 量力而行 适度饮酒
+    </div>
+
+    <script>
+        // 喝酒惩罚指令库
+        const punishments = [
+            "喝1杯啤酒 🍻",
+            "喝2小口白酒 🥃",
+            "和左边的人碰杯共饮 🥂",
+            "自罚半杯红酒 🍷",
+            "选择一位玩家一起喝 🤝",
+            "一口气喝完当前杯中酒 🚀",
+            "模仿机器人喝一杯 🤖",
+            "说一句赛博朋克语录再喝 🗣️",
+            "做3个俯卧撑再喝 💪",
+            "唱一句歌再喝 🎤",
+            "喝掉1/3杯酒，然后指定下一个人 🎯",
+            "用左手喝酒 🖐️",
+            "闭眼喝一杯，不能洒出来 🙈",
+            "讲一个冷笑话再喝 😜",
+            "免喝一次，把惩罚转给任意玩家 ✨"
+        ];
+
+        // 获取DOM元素
+        const startBtn = document.getElementById('startBtn');
+        const resultBox = document.getElementById('resultBox');
+        const playerNameInput = document.getElementById('playerName');
+
+        // 点击按钮触发游戏逻辑
+        startBtn.addEventListener('click', function() {
+            // 获取玩家姓名
+            const playerName = playerNameInput.value.trim() || "神秘玩家";
+            
+            // 添加闪烁效果
+            resultBox.classList.add('glow');
+            
+            // 模拟加载效果
+            resultBox.textContent = "正在随机抽取惩罚指令...";
+            
+            // 延迟显示结果，增加游戏趣味性
+            setTimeout(() => {
+                // 随机选择一个惩罚指令
+                const randomIndex = Math.floor(Math.random() * punishments.length);
+                const punishment = punishments[randomIndex];
+                
+                // 显示结果
+                resultBox.textContent = `${playerName}，你的惩罚是：${punishment}`;
+                
+                // 移除闪烁效果
+                setTimeout(() => {
+                    resultBox.classList.remove('glow');
+                }, 1000);
+                
+            }, 1500);
+        });
+    </script>
+</body>
+</html>
